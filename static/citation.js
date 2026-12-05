@@ -9,7 +9,7 @@
       limit: "The free checker handles the first " + MAX_FREE + " references. The full version checks unlimited references, PDFs and Word files.",
       ok: "Verified", partial: "Partial match: check the details", bad: "Not found: possibly fabricated",
       doiWrong: "This DOI belongs to another publication", doiMissing: "This DOI does not exist",
-      retracted: "Verified, but this paper was RETRACTED", wrongYear: "Real work, but the year looks wrong (cited {a}, published {b})",
+      retracted: "Verified, but this paper was RETRACTED", wrongYear: "Real work, but the year differs (cited {a}, record dated {b}): check it",
       found: "Closest real publication", suggestion: "Suggested reference", noMatch: "No matching publication in Crossref or OpenAlex.",
       sumOk: "verified", sumWarn: "to check", sumBad: "not found", err: "A database did not answer. Try again in a minute.",
       tooShort: "Too short to check"
@@ -19,7 +19,7 @@
       limit: "La version gratuite vérifie les " + MAX_FREE + " premières références. La version complète vérifie des bibliographies entières, des PDF et des fichiers Word.",
       ok: "Vérifiée", partial: "Correspondance partielle : vérifiez les détails", bad: "Introuvable : probablement inventée",
       doiWrong: "Ce DOI correspond à une autre publication", doiMissing: "Ce DOI n'existe pas",
-      retracted: "Vérifiée, mais cet article a été RÉTRACTÉ", wrongYear: "Publication réelle, mais l'année semble fausse (citée {a}, publiée {b})",
+      retracted: "Vérifiée, mais cet article a été RÉTRACTÉ", wrongYear: "Publication réelle, mais l'année diffère (citée {a}, notice datée de {b}) : à vérifier",
       found: "Publication réelle la plus proche", suggestion: "Référence corrigée", noMatch: "Aucune publication correspondante dans Crossref ou OpenAlex.",
       sumOk: "vérifiées", sumWarn: "à vérifier", sumBad: "introuvables", err: "Une base de données n'a pas répondu. Réessayez dans une minute.",
       tooShort: "Trop court pour être vérifié"
@@ -137,29 +137,33 @@
       }).catch(function () { return null; });
     });
   }
-  function search(ref, title) {
+  function search(ref, title, year) {
     var q = ref.replace(/https?:\/\/\S+/g, " ").replace(/\b10\.\d{4,9}\/\S+/g, " ").slice(0, 400);
+    var crF = year ? "&filter=from-pub-date:" + (year - 1) + ",until-pub-date:" + (year + 1) : "";
+    var oaF = year ? "&filter=publication_year:" + (year - 1) + "-" + (year + 1) : "";
     var cr = getJSON("https://api.crossref.org/works?rows=5&select=DOI,title,author,issued,container-title,publisher,updated-by&query.bibliographic=" +
-      encodeURIComponent(q) + "&" + mail()).then(function (j) {
+      encodeURIComponent(q) + crF + "&" + mail()).then(function (j) {
         return ((j && j.message && j.message.items) || []).map(fromCrossref);
       }).catch(function () { return []; });
     var oa = getJSON("https://api.openalex.org/works?per_page=5&select=doi,display_name,publication_year,authorships,primary_location,is_retracted&search=" +
-      encodeURIComponent(norm(title || q).slice(0, 250))).then(function (j) {
+      encodeURIComponent(norm(title || q).slice(0, 250)) + oaF).then(function (j) {
         return ((j && j.results) || []).map(fromOpenAlex);
       }).catch(function () { return []; });
-    return Promise.all([cr, oa]).then(function (r) { return r[0].concat(r[1]); });
+    return Promise.all([oa, cr]).then(function (r) { return r[0].concat(r[1]); });
   }
 
   function score(ref, title, cand) {
     if (!cand || !cand.title) return 0;
     var s = title ? Math.max(dice(title, cand.title), 0.9 * contain(cand.title, ref) * Math.min(1, contain(title, cand.title) + 0.15))
                   : contain(cand.title, ref) * (toks(cand.title).length >= 3 ? 1 : 0.6);
-    var y = citedYear(ref);
-    if (y && cand.year && Math.abs(y - cand.year) <= 1) s += 0.05;
+    var y = citedYear(ref), sameYear = !!(y && cand.year && Math.abs(y - cand.year) <= 1);
+    if (sameYear) s += 0.05;
     var sur = firstAuthorSurname(ref);
     if (sur && (cand.authors || []).some(function (a) { return norm(a.family) === norm(sur); })) s += 0.07;
-    return Math.min(1, s);
+    var th = Math.min(1, s);
+    return { th: th, rank: th + (sameYear ? 0.15 : 0) + (cand.doi ? 0.001 : 0) };
   }
+  function yearOk(year, rec) { return !year || !rec || !rec.year || Math.abs(year - rec.year) <= 1; }
 
   function checkOne(ref) {
     var doi = findDOI(ref), title = guessTitle(ref), year = citedYear(ref);
@@ -177,16 +181,26 @@
       }
       return search(ref, title).then(function (cands) {
         var best = pick(ref, title, cands);
+        if (best.score >= 0.85 && !yearOk(year, best.cand)) {
+          // Same title but another year: often a later reprint. Look again around the cited year.
+          return search(ref, title, year).then(function (more) {
+            var b2 = pick(ref, title, more);
+            return (b2.score >= 0.85 && yearOk(year, b2.cand)) ? b2 : best;
+          }, function () { return best; }).then(function (b) { return verdict(ref, doi, rec, year, b); });
+        }
+        return verdict(ref, doi, rec, year, best);
+      });
+    });
+  }
+  function verdict(ref, doi, rec, year, best) {
         if (doi && !rec && best.score < 0.85) return { ref: ref, level: "bad", key: "doiMissing", match: best.score >= 0.6 ? best.cand : null };
         if (best.score >= 0.85) return finish(ref, best.cand, year, best.cand.retracted ? "retracted" : null);
         if (best.score >= 0.6) return { ref: ref, level: "warn", key: "partial", match: best.cand };
         return { ref: ref, level: "bad", key: "bad", match: null };
-      });
-    });
   }
   function pick(ref, title, cands) {
-    var best = { score: 0, cand: null };
-    cands.forEach(function (c) { var s = score(ref, title, c); if (s > best.score) best = { score: s, cand: c }; });
+    var best = { score: 0, rank: 0, cand: null };
+    cands.forEach(function (c) { var s = score(ref, title, c); if (s.rank > best.rank) best = { score: s.th, rank: s.rank, cand: c }; });
     return best;
   }
   function finish(ref, rec, year, flag) {
