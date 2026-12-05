@@ -17,6 +17,7 @@ Settings (environment variables override products.json):
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import os
@@ -47,6 +48,13 @@ e = html.escape
 def url(path: str) -> str:
     """Site-internal link, works on user and project GitHub Pages."""
     return PREFIX + "/" + path.lstrip("/")
+
+
+def asset(path: str) -> str:
+    """Static file URL tagged with its content hash: browsers and the CDN can never serve an old version."""
+    f = ROOT / path
+    v = hashlib.sha1(f.read_bytes()).hexdigest()[:10] if f.exists() else TODAY
+    return f"{url(path)}?v={v}"
 
 
 def absurl(path: str) -> str:
@@ -125,7 +133,7 @@ def head(title: str, desc: str, path: str, lang: str = "en", alternates: dict | 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#5b3df5">
 <link rel="icon" href="{url('static/favicon.svg')}" type="image/svg+xml">
-<link rel="stylesheet" href="{url('static/style.css')}?v={TODAY}">
+<link rel="stylesheet" href="{asset('static/style.css')}">
 {gsv}{ld}{gc}</head>
 <body>
 """
@@ -419,7 +427,7 @@ def citation_pages() -> None:
 <section><div class="wrap"><div class="cta-band"><div>{c['upsell']}</div>
 <a class="btn primary" href="{e(apify('ai-citation-checker', 'free-tool-band-' + lang))}" rel="sponsored noopener">{e(c['cta'])}</a></div></div></section>
 <script>window.CC_MAILTO={mailto};</script>
-<script src="{url('static/citation.js')}?v={TODAY}" defer></script>
+<script src="{asset('static/citation.js')}" defer></script>
 """ + footer(lang)
         write(c["path"], body)
 
@@ -452,7 +460,7 @@ def subtitle_pages() -> None:
 <a class="btn ghost" href="{e(apify('audio-to-text-ai', 'subs-tool-' + lang))}" rel="sponsored noopener">Audio &amp; Video to Text →</a></div></div>
 </div></div></section>
 <section><div class="wrap"><h2>FAQ</h2>{faq}</div></section>
-<script src="{url('static/subtitles.js')}?v={TODAY}" defer></script>
+<script src="{asset('static/subtitles.js')}" defer></script>
 """ + footer(lang)
         write(c["path"], body)
 
