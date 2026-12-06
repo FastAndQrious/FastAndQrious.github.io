@@ -569,6 +569,10 @@
         [
           "Are tables kept?",
           "Yes, as Markdown tables."
+        ],
+        [
+          "Is there a free version?",
+          "Yes: the free PDF to text converter on this site extracts clean text and Markdown from PDFs directly in your browser. The robot adds bulk processing, Word/PowerPoint/Excel, chunks and an API."
         ]
       ],
       "seo_keywords": [
@@ -600,7 +604,8 @@
         "documentUrls": [
           "https://arxiv.org/pdf/1706.03762"
         ]
-      }
+      },
+      "free_tool": "pdf-to-text"
     },
     {
       "slug": "scan-to-ai",
