@@ -1,677 +1,776 @@
 {
-  "site": {
-    "name": "Vivi Datas",
-    "tagline": "AI tools for video, audio and documents. Pay per use, no subscription.",
-    "base_url": "https://fastandqrious.github.io",
-    "apify_user": "vivi_quant",
-    "affiliate_code": "",
-    "contact_email": "",
-    "google_site_verification": ""
+ "site": {
+  "name": "Vivi Datas",
+  "tagline": "AI tools for video, audio and documents. Pay per use, no subscription.",
+  "base_url": "https://fastandqrious.github.io",
+  "apify_user": "vivi_quant",
+  "affiliate_code": "",
+  "contact_email": "",
+  "google_site_verification": ""
+ },
+ "products": [
+  {
+   "slug": "ai-video-clipper",
+   "name": "AI Video Clipper",
+   "h1": "Turn long videos into viral shorts automatically",
+   "title": "AI Video Clipper: podcast to TikTok shorts API (OpusClip alternative)",
+   "description": "Turn podcasts, interviews and webinars into vertical shorts: AI picks the best moments, face-tracking 9:16 reframe, animated captions, hook titles and hashtags. Pay per minute, no subscription.",
+   "price": "$0.07 per source minute",
+   "price_note": "A 60-minute podcast costs about $4.20, whatever the number of clips.",
+   "who": [
+    "Podcasters and video creators",
+    "Social media and content agencies",
+    "No-code automations (n8n, Make, Zapier)",
+    "AI agents that repurpose content"
+   ],
+   "features": [
+    "AI picks the most engaging moments and scores their viral potential",
+    "Face-tracking reframe from 16:9 to 9:16",
+    "Animated word-by-word captions (TikTok, Hormozi, karaoke styles)",
+    "Hook title, post caption and hashtags written for each clip",
+    "MP4 + thumbnail + SRT for every clip, plus the full transcript",
+    "Many languages, custom instructions (\"only the funny parts\")"
+   ],
+   "steps": [
+    "Paste a public link to your video file (direct MP4 URL, Google Drive or Dropbox share link, cloud storage).",
+    "Choose how many clips, their length and the caption style.",
+    "Get ready-to-post vertical clips with titles and hashtags in a few minutes."
+   ],
+   "alternatives": [
+    "OpusClip",
+    "Klap",
+    "Vizard",
+    "Submagic"
+   ],
+   "faq": [
+    [
+     "How much does it cost?",
+     "You pay $0.07 per minute of source video, only when it runs. No subscription and no monthly minimum. New Apify accounts get free monthly credit to test it."
+    ],
+    [
+     "Is it an OpusClip alternative?",
+     "Yes for automated workflows: same idea (long video to captioned vertical clips) but billed per use and callable by API, n8n, Make or AI agents."
+    ],
+    [
+     "Which languages are supported?",
+     "Transcription supports most major languages, and titles and hashtags are written in the video's language."
+    ],
+    [
+     "Can I control which moments are picked?",
+     "Yes: give instructions such as 'only actionable tips' or 'funny moments', and set the minimum and maximum clip length."
+    ],
+    [
+     "Can I use it from n8n or Make?",
+     "Yes, through the official Apify node/app or a simple HTTP request to the Apify API."
+    ]
+   ],
+   "seo_keywords": [
+    "podcast to shorts",
+    "long video to shorts",
+    "opusclip alternative",
+    "ai video clipper api",
+    "auto clip podcast tiktok"
+   ],
+   "leads": {
+    "queries": [
+     "podcast clips",
+     "long video into shorts",
+     "video into short clips",
+     "opusclip",
+     "clip highlights automatically",
+     "repurpose podcast",
+     "vertical video crop face",
+     "reframe video 9:16"
+    ],
+    "must": [
+     "clip",
+     "short",
+     "highlight",
+     "reframe",
+     "vertical",
+     "repurpos",
+     "opus",
+     "tiktok",
+     "reel"
+    ],
+    "se_sites": [
+     "stackoverflow",
+     "video",
+     "softwarerecs"
+    ]
+   },
+   "example_input": {
+    "videoUrls": [
+     "https://example.com/my-podcast.mp4"
+    ],
+    "maxClips": 5,
+    "captionStyle": "hormozi"
+   }
   },
-  "products": [
-    {
-      "slug": "ai-video-clipper",
-      "name": "AI Video Clipper",
-      "h1": "Turn long videos into viral shorts automatically",
-      "title": "AI Video Clipper: podcast to TikTok shorts API (OpusClip alternative)",
-      "description": "Turn podcasts, interviews and webinars into vertical shorts: AI picks the best moments, face-tracking 9:16 reframe, animated captions, hook titles and hashtags. Pay per minute, no subscription.",
-      "price": "$0.07 per source minute",
-      "price_note": "A 60-minute podcast costs about $4.20, whatever the number of clips.",
-      "who": [
-        "Podcasters and video creators",
-        "Social media and content agencies",
-        "No-code automations (n8n, Make, Zapier)",
-        "AI agents that repurpose content"
-      ],
-      "features": [
-        "AI picks the most engaging moments and scores their viral potential",
-        "Face-tracking reframe from 16:9 to 9:16",
-        "Animated word-by-word captions (TikTok, Hormozi, karaoke styles)",
-        "Hook title, post caption and hashtags written for each clip",
-        "MP4 + thumbnail + SRT for every clip, plus the full transcript",
-        "Many languages, custom instructions (\"only the funny parts\")"
-      ],
-      "steps": [
-        "Paste a public link to your video file (direct MP4 URL, Google Drive or Dropbox share link, cloud storage).",
-        "Choose how many clips, their length and the caption style.",
-        "Get ready-to-post vertical clips with titles and hashtags in a few minutes."
-      ],
-      "alternatives": [
-        "OpusClip",
-        "Klap",
-        "Vizard",
-        "Submagic"
-      ],
-      "faq": [
-        [
-          "How much does it cost?",
-          "You pay $0.07 per minute of source video, only when it runs. No subscription and no monthly minimum. New Apify accounts get free monthly credit to test it."
-        ],
-        [
-          "Is it an OpusClip alternative?",
-          "Yes for automated workflows: same idea (long video to captioned vertical clips) but billed per use and callable by API, n8n, Make or AI agents."
-        ],
-        [
-          "Which languages are supported?",
-          "Transcription supports most major languages, and titles and hashtags are written in the video's language."
-        ],
-        [
-          "Can I control which moments are picked?",
-          "Yes: give instructions such as 'only actionable tips' or 'funny moments', and set the minimum and maximum clip length."
-        ],
-        [
-          "Can I use it from n8n or Make?",
-          "Yes, through the official Apify node/app or a simple HTTP request to the Apify API."
-        ]
-      ],
-      "seo_keywords": [
-        "podcast to shorts",
-        "long video to shorts",
-        "opusclip alternative",
-        "ai video clipper api",
-        "auto clip podcast tiktok"
-      ],
-      "leads": {
-        "queries": [
-          "podcast clips",
-          "long video into shorts",
-          "video into short clips",
-          "opusclip",
-          "clip highlights automatically",
-          "repurpose podcast",
-          "vertical video crop face",
-          "reframe video 9:16"
-        ],
-        "must": [
-          "clip",
-          "short",
-          "highlight",
-          "reframe",
-          "vertical",
-          "repurpos",
-          "opus",
-          "tiktok",
-          "reel"
-        ],
-        "se_sites": [
-          "stackoverflow",
-          "video",
-          "softwarerecs"
-        ]
-      },
-      "example_input": {
-        "videoUrls": [
-          "https://example.com/my-podcast.mp4"
-        ],
-        "maxClips": 5,
-        "captionStyle": "hormozi"
-      }
-    },
-    {
-      "slug": "auto-captions-video",
-      "name": "AI Auto Captions & Faceless Shorts",
-      "h1": "Add animated TikTok-style captions to any video",
-      "title": "Auto Captions API: animated TikTok & Hormozi subtitles, faceless shorts",
-      "description": "Burn animated word-by-word captions (TikTok, Hormozi, karaoke) into any video, or turn a script into a finished faceless short with AI voiceover, background and music. MP4 + SRT.",
-      "price": "$0.12 per video minute",
-      "price_note": "A 1-minute short costs $0.12. No subscription.",
-      "who": [
-        "Short-form video creators",
-        "Faceless channel owners",
-        "Agencies producing videos at scale",
-        "No-code automations and AI agents"
-      ],
-      "features": [
-        "Word-by-word animated captions burned into the video",
-        "Styles: TikTok, Hormozi, karaoke, box, classic",
-        "Script to faceless short: AI voiceover, gradient or your images/B-roll, music",
-        "Vertical 9:16, square or horizontal output",
-        "SRT file included",
-        "Fonts, colors, position and words per caption are customizable"
-      ],
-      "steps": [
-        "Send a video URL to caption, or a script for a faceless short.",
-        "Pick a caption style, font and colors.",
-        "Download the finished MP4 and the SRT file."
-      ],
-      "alternatives": [
-        "Submagic",
-        "CapCut auto captions",
-        "Captions.ai",
-        "Zubtitle"
-      ],
-      "faq": [
-        [
-          "How much does it cost?",
-          "$0.12 per minute of output video, billed only when it runs."
-        ],
-        [
-          "Can it make videos without a face (faceless)?",
-          "Yes: give a script, it generates the voiceover, background, music and animated captions."
-        ],
-        [
-          "Does it translate?",
-          "It captions in the spoken language; transcription supports most major languages."
-        ],
-        [
-          "Can I use my own font and colors?",
-          "Yes: several bold fonts, text and highlight colors, position and size are configurable."
-        ],
-        [
-          "Does it work with n8n or Make?",
-          "Yes, through the Apify node/app or the Apify API."
-        ]
-      ],
-      "seo_keywords": [
-        "auto captions api",
-        "tiktok captions generator",
-        "hormozi style subtitles",
-        "faceless shorts generator",
-        "burn subtitles video api"
-      ],
-      "leads": {
-        "queries": [
-          "burn subtitles",
-          "animated captions",
-          "tiktok style subtitles",
-          "word by word subtitles",
-          "karaoke subtitles",
-          "add captions to video automatically",
-          "faceless video"
-        ],
-        "must": [
-          "caption",
-          "subtitle",
-          "srt",
-          "faceless",
-          "karaoke",
-          "burn"
-        ],
-        "se_sites": [
-          "stackoverflow",
-          "video",
-          "softwarerecs",
-          "superuser"
-        ]
-      },
-      "example_input": {
-        "videoUrls": [
-          "https://example.com/my-video.mp4"
-        ],
-        "captionStyle": "tiktok"
-      }
-    },
-    {
-      "slug": "text-to-speech-ai",
-      "name": "Text to Speech (TTS)",
-      "h1": "Turn text, PDFs and web pages into natural MP3 voiceovers",
-      "title": "Text to Speech API: PDF & text to MP3 + SRT, 300+ voices",
-      "description": "Convert text, PDF, Word, PowerPoint or any web page into natural MP3 voiceovers and audiobooks. 300+ neural voices, 70+ languages, SRT/VTT subtitles and word timings.",
-      "price": "$0.004 per 1,000 characters",
-      "price_note": "A 10-page document (about 30,000 characters) costs about $0.12.",
-      "who": [
-        "Video creators needing voiceovers",
-        "E-learning and course creators",
-        "Audiobook and accessibility projects",
-        "Developers and AI agents needing a TTS API"
-      ],
-      "features": [
-        "300+ neural voices in 70+ languages, auto language detection",
-        "Input: text, PDF, DOCX, PPTX or any web page URL",
-        "MP3 output with SRT/VTT subtitles and word timings",
-        "Speed, pitch and volume control",
-        "Batch many texts in one run",
-        "No API key or account at a TTS provider needed"
-      ],
-      "steps": [
-        "Paste text or give document/web page URLs.",
-        "Pick a voice (or let it detect the language).",
-        "Download MP3 files with matching subtitles."
-      ],
-      "alternatives": [
-        "ElevenLabs",
-        "Google Cloud TTS",
-        "Amazon Polly",
-        "Speechify"
-      ],
-      "faq": [
-        [
-          "How much does it cost?",
-          "$0.004 per 1,000 characters, about 40 times cheaper than premium voice APIs for long texts."
-        ],
-        [
-          "Can it read PDFs?",
-          "Yes: PDF, Word, PowerPoint and web pages are cleaned up and read aloud."
-        ],
-        [
-          "Does it make subtitles?",
-          "Yes, SRT and VTT subtitles plus optional word timings, perfect for videos."
-        ],
-        [
-          "Which languages?",
-          "70+ languages with 300+ voices; the language is detected automatically."
-        ],
-        [
-          "Can I use it commercially?",
-          "Check the voice provider terms for your use case; the output files are yours to download."
-        ]
-      ],
-      "seo_keywords": [
-        "text to speech api",
-        "pdf to mp3",
-        "pdf to audiobook",
-        "tts with srt subtitles",
-        "elevenlabs alternative cheap"
-      ],
-      "leads": {
-        "queries": [
-          "text to speech pdf",
-          "pdf to audiobook",
-          "pdf to mp3",
-          "edge-tts",
-          "text to speech subtitles",
-          "tts api cheap",
-          "convert article to audio"
-        ],
-        "must": [
-          "speech",
-          "tts",
-          "audiobook",
-          "voiceover",
-          "read aloud",
-          "mp3",
-          "voice"
-        ],
-        "se_sites": [
-          "stackoverflow",
-          "softwarerecs",
-          "superuser"
-        ]
-      },
-      "example_input": {
-        "text": "Welcome to this short demo. This voice was generated from plain text.",
-        "subtitles": "srt"
-      }
-    },
-    {
-      "slug": "ai-citation-checker",
-      "name": "AI Citation Checker",
-      "h1": "Detect fake and hallucinated references in AI-written text",
-      "title": "AI Citation Checker: detect fake ChatGPT references (DOI, papers, books)",
-      "description": "Verify every reference in AI-written text: DOIs, scientific papers, books, links and US case law. Flags fabricated or wrong citations and returns the corrected reference.",
-      "price": "$0.01 per reference checked",
-      "price_note": "A 40-reference bibliography costs $0.40. References that cannot be checked are free.",
-      "who": [
-        "Students, researchers and teachers",
-        "Editors, journals and publishers",
-        "Law firms checking AI-drafted briefs",
-        "AI apps that need a citation guardrail"
-      ],
-      "features": [
-        "Checks DOIs, papers (Crossref, OpenAlex, arXiv), books (ISBN) and links",
-        "US case law check via CourtListener",
-        "Detects invented titles, wrong authors, wrong years and retracted papers",
-        "Returns the corrected reference in APA style",
-        "Works on raw text: it finds the references for you",
-        "API, n8n, Make and AI-agent ready"
-      ],
-      "steps": [
-        "Paste the AI-written text or the reference list.",
-        "Run the check.",
-        "Get a verdict per reference with the corrected citation."
-      ],
-      "alternatives": [
-        "Manual Google Scholar checks",
-        "Scite",
-        "Zotero lookups"
-      ],
-      "faq": [
-        [
-          "Why does ChatGPT invent references?",
-          "Language models generate plausible-looking citations from patterns; titles, authors or DOIs can be partly or fully made up. Each one must be checked against a real database."
-        ],
-        [
-          "How much does it cost?",
-          "$0.01 per reference checked. References that cannot be verified are not charged."
-        ],
-        [
-          "Is there a free version?",
-          "Yes: the free checker on this site verifies up to 15 references with DOIs or titles directly in your browser."
-        ],
-        [
-          "Does it check legal citations?",
-          "Yes, US case law citations are checked against CourtListener."
-        ],
-        [
-          "Can I check a whole thesis?",
-          "Yes: paste the full text, the checker extracts every reference automatically."
-        ]
-      ],
-      "seo_keywords": [
-        "fake citation checker",
-        "check chatgpt references",
-        "hallucinated references detector",
-        "verify doi references",
-        "citation checker api"
-      ],
-      "free_tool": "fake-citation-checker",
-      "leads": {
-        "queries": [
-          "fake references chatgpt",
-          "hallucinated citations",
-          "verify references doi",
-          "check bibliography",
-          "citation verification",
-          "chatgpt invented sources",
-          "validate doi"
-        ],
-        "must": [
-          "citation",
-          "reference",
-          "bibliograph",
-          "doi",
-          "hallucinat",
-          "source"
-        ],
-        "se_sites": [
-          "academia",
-          "stackoverflow",
-          "softwarerecs",
-          "law"
-        ]
-      },
-      "example_input": {
-        "text": "References\n1. Vaswani, A. et al. (2017). Attention is all you need. NeurIPS.\n2. Smith, J. (2021). A made-up study on quantum gardening. Journal of Imaginary Results, 12(3), 45-67."
-      }
-    },
-    {
-      "slug": "audio-to-text-ai",
-      "name": "Audio & Video to Text",
-      "h1": "Fast Whisper transcription of audio, video and podcasts",
-      "title": "Audio to Text API: Whisper transcription, SRT, podcasts, $0.004/min",
-      "description": "Transcribe audio, video and podcasts to text, SRT and VTT subtitles and AI-ready chunks with Whisper large-v3 turbo. 99 languages, pay per minute.",
-      "price": "$0.004 per audio minute",
-      "price_note": "A 1-hour podcast costs $0.24.",
-      "who": [
-        "Podcasters and journalists",
-        "Researchers transcribing interviews",
-        "Developers building RAG over audio",
-        "No-code automations and AI agents"
-      ],
-      "features": [
-        "Whisper large-v3 turbo, 99 languages",
-        "Text, SRT, VTT and AI-ready chunks",
-        "Podcast RSS feeds: transcribe whole shows",
-        "Custom vocabulary for names and jargon",
-        "Audio and video files from any URL"
-      ],
-      "steps": [
-        "Give audio/video URLs or a podcast RSS feed.",
-        "Choose output formats.",
-        "Get transcripts and subtitles."
-      ],
-      "alternatives": [
-        "Otter.ai",
-        "Rev",
-        "AssemblyAI",
-        "OpenAI Whisper API"
-      ],
-      "faq": [
-        [
-          "How much does it cost?",
-          "$0.004 per minute, a 1-hour file costs $0.24."
-        ],
-        [
-          "Which languages?",
-          "99 languages supported by Whisper large-v3 turbo."
-        ],
-        [
-          "Can it transcribe a whole podcast?",
-          "Yes, give the RSS feed and the number of episodes."
-        ],
-        [
-          "Does it make subtitles?",
-          "Yes, SRT and VTT."
-        ]
-      ],
-      "seo_keywords": [
-        "whisper transcription api",
-        "podcast transcription api",
-        "audio to text api cheap",
-        "video to srt"
-      ],
-      "leads": {
-        "queries": [
-          "transcribe podcast",
-          "whisper api cheap",
-          "transcribe audio to srt",
-          "bulk transcription",
-          "transcribe interviews"
-        ],
-        "must": [
-          "transcri",
-          "whisper",
-          "speech to text",
-          "srt"
-        ],
-        "se_sites": [
-          "stackoverflow",
-          "softwarerecs"
-        ]
-      },
-      "example_input": {
-        "sources": [
-          "https://example.com/episode.mp3"
-        ]
-      }
-    },
-    {
-      "slug": "video-to-ai",
-      "name": "Video to AI",
-      "h1": "Turn any video into AI-ready data: transcript + keyframes",
-      "title": "Video to AI: transcript + keyframes timeline for multimodal RAG",
-      "description": "Turn any video into AI-ready data: Whisper transcript, scene keyframes and a timeline aligning what is seen with what is said. For multimodal LLMs, RAG and agents.",
-      "price": "$0.008 per video minute",
-      "price_note": "A 30-minute video costs $0.24.",
-      "who": [
-        "Developers building video RAG",
-        "AI agents that need to 'watch' videos",
-        "Researchers analysing video content"
-      ],
-      "features": [
-        "Transcript aligned with scene keyframes",
-        "Scene-change detection",
-        "Timeline JSON ready for multimodal LLMs",
-        "Chunks for RAG and vector databases"
-      ],
-      "steps": [
-        "Give video URLs.",
-        "Set the number of keyframes.",
-        "Feed the timeline to your LLM or vector database."
-      ],
-      "alternatives": [
-        "Twelve Labs",
-        "Custom ffmpeg + Whisper pipelines"
-      ],
-      "faq": [
-        [
-          "How much does it cost?",
-          "$0.008 per video minute."
-        ],
-        [
-          "What do I get?",
-          "A transcript, keyframe images and a timeline linking each frame to what is said."
-        ]
-      ],
-      "seo_keywords": [
-        "video rag",
-        "video to llm",
-        "multimodal rag video",
-        "extract keyframes transcript"
-      ],
-      "leads": {
-        "queries": [
-          "video rag",
-          "llm watch video",
-          "keyframes transcript",
-          "multimodal rag video",
-          "chat with video"
-        ],
-        "must": [
-          "video",
-          "frame"
-        ],
-        "se_sites": [
-          "stackoverflow"
-        ]
-      },
-      "example_input": {
-        "sources": [
-          "https://example.com/video.mp4"
-        ]
-      }
-    },
-    {
-      "slug": "doc-to-ai",
-      "name": "Document to AI Markdown",
-      "h1": "Convert PDF, Word and PowerPoint to clean Markdown for AI",
-      "title": "PDF, Word, PowerPoint to Markdown for AI & RAG (with chunks)",
-      "description": "Convert PDF, DOCX, PPTX, XLSX, CSV and HTML into clean Markdown and token-sized chunks with heading context, ready for RAG, embeddings and AI agents. Tables preserved.",
-      "price": "$0.001 per page",
-      "price_note": "A 300-page document costs $0.30.",
-      "who": [
-        "Developers building RAG",
-        "AI agents reading documents",
-        "Teams migrating docs to knowledge bases"
-      ],
-      "features": [
-        "PDF, DOCX, PPTX, XLSX, CSV, HTML",
-        "Clean Markdown with tables preserved",
-        "Token-sized chunks with heading context",
-        "Page markers for citations"
-      ],
-      "steps": [
-        "Give document URLs.",
-        "Pick Markdown or chunks.",
-        "Load into your vector database or LLM."
-      ],
-      "alternatives": [
-        "LlamaParse",
-        "Unstructured",
-        "Docling",
-        "Marker"
-      ],
-      "faq": [
-        [
-          "How much does it cost?",
-          "$0.001 per page."
-        ],
-        [
-          "Are tables kept?",
-          "Yes, as Markdown tables."
-        ],
-        [
-          "Is there a free version?",
-          "Yes: the free PDF to text converter on this site extracts clean text and Markdown from PDFs directly in your browser. The robot adds bulk processing, Word/PowerPoint/Excel, chunks and an API."
-        ]
-      ],
-      "seo_keywords": [
-        "pdf to markdown api",
-        "docx to markdown llm",
-        "rag chunking api"
-      ],
-      "leads": {
-        "queries": [
-          "pdf to markdown",
-          "docx to markdown",
-          "chunk pdf for rag",
-          "pptx to markdown",
-          "parse pdf tables for llm"
-        ],
-        "must": [
-          "markdown",
-          "chunk",
-          "rag",
-          "pdf",
-          "docx",
-          "pptx"
-        ],
-        "se_sites": [
-          "stackoverflow"
-        ]
-      },
-      "example_input": {
-        "documentUrls": [
-          "https://arxiv.org/pdf/1706.03762"
-        ]
-      },
-      "free_tool": "pdf-to-text"
-    },
-    {
-      "slug": "scan-to-ai",
-      "name": "Scan to AI (OCR)",
-      "h1": "OCR scanned PDFs and photos into structured Markdown",
-      "title": "Scanned PDF & Image to Markdown for AI (OCR, tables, chunks)",
-      "description": "OCR for scanned PDFs, photos of documents, invoices and screenshots: structured Markdown with headings and tables plus AI-ready chunks for RAG.",
-      "price": "$0.003 per page",
-      "price_note": "A 100-page scanned archive costs $0.30.",
-      "who": [
-        "Teams digitising paper archives",
-        "Developers building RAG over scans",
-        "Invoice and document automation"
-      ],
-      "features": [
-        "OCR for scanned PDFs and images",
-        "Headings and tables rebuilt as Markdown",
-        "Many languages",
-        "AI-ready chunks"
-      ],
-      "steps": [
-        "Give scan or image URLs.",
-        "Choose OCR languages.",
-        "Get structured Markdown and chunks."
-      ],
-      "alternatives": [
-        "Google Document AI",
-        "AWS Textract",
-        "Tesseract scripts"
-      ],
-      "faq": [
-        [
-          "How much does it cost?",
-          "$0.003 per page."
-        ],
-        [
-          "Does it keep tables?",
-          "Yes, tables are rebuilt as Markdown."
-        ]
-      ],
-      "seo_keywords": [
-        "ocr pdf to markdown",
-        "scanned pdf to text api",
-        "ocr tables api"
-      ],
-      "leads": {
-        "queries": [
-          "ocr scanned pdf",
-          "ocr pdf tables",
-          "scanned pdf to text",
-          "ocr to markdown"
-        ],
-        "must": [
-          "ocr",
-          "scan"
-        ],
-        "se_sites": [
-          "stackoverflow",
-          "softwarerecs"
-        ]
-      },
-      "example_input": {
-        "sources": [
-          "https://example.com/scan.pdf"
-        ]
-      }
-    }
-  ]
+  {
+   "slug": "auto-captions-video",
+   "name": "AI Auto Captions & Faceless Shorts",
+   "h1": "Add animated TikTok-style captions to any video",
+   "title": "Auto Captions API: animated TikTok & Hormozi subtitles, faceless shorts",
+   "description": "Burn animated word-by-word captions (TikTok, Hormozi, karaoke) into any video, or turn a script into a finished faceless short with AI voiceover, background and music. MP4 + SRT.",
+   "price": "$0.12 per video minute",
+   "price_note": "A 1-minute short costs $0.12. No subscription.",
+   "who": [
+    "Short-form video creators",
+    "Faceless channel owners",
+    "Agencies producing videos at scale",
+    "No-code automations and AI agents"
+   ],
+   "features": [
+    "Word-by-word animated captions burned into the video",
+    "Styles: TikTok, Hormozi, karaoke, box, classic",
+    "Script to faceless short: AI voiceover, gradient or your images/B-roll, music",
+    "Vertical 9:16, square or horizontal output",
+    "SRT file included",
+    "Fonts, colors, position and words per caption are customizable"
+   ],
+   "steps": [
+    "Send a video URL to caption, or a script for a faceless short.",
+    "Pick a caption style, font and colors.",
+    "Download the finished MP4 and the SRT file."
+   ],
+   "alternatives": [
+    "Submagic",
+    "CapCut auto captions",
+    "Captions.ai",
+    "Zubtitle"
+   ],
+   "faq": [
+    [
+     "How much does it cost?",
+     "$0.12 per minute of output video, billed only when it runs."
+    ],
+    [
+     "Can it make videos without a face (faceless)?",
+     "Yes: give a script, it generates the voiceover, background, music and animated captions."
+    ],
+    [
+     "Does it translate?",
+     "It captions in the spoken language; transcription supports most major languages."
+    ],
+    [
+     "Can I use my own font and colors?",
+     "Yes: several bold fonts, text and highlight colors, position and size are configurable."
+    ],
+    [
+     "Does it work with n8n or Make?",
+     "Yes, through the Apify node/app or the Apify API."
+    ]
+   ],
+   "seo_keywords": [
+    "auto captions api",
+    "tiktok captions generator",
+    "hormozi style subtitles",
+    "faceless shorts generator",
+    "burn subtitles video api"
+   ],
+   "leads": {
+    "queries": [
+     "burn subtitles",
+     "animated captions",
+     "tiktok style subtitles",
+     "word by word subtitles",
+     "karaoke subtitles",
+     "add captions to video automatically",
+     "faceless video"
+    ],
+    "must": [
+     "caption",
+     "subtitle",
+     "srt",
+     "faceless",
+     "karaoke",
+     "burn"
+    ],
+    "se_sites": [
+     "stackoverflow",
+     "video",
+     "softwarerecs",
+     "superuser"
+    ]
+   },
+   "example_input": {
+    "videoUrls": [
+     "https://example.com/my-video.mp4"
+    ],
+    "captionStyle": "tiktok"
+   }
+  },
+  {
+   "slug": "text-to-speech-ai",
+   "name": "Text to Speech (TTS)",
+   "h1": "Turn text, PDFs and web pages into natural MP3 voiceovers",
+   "title": "Text to Speech API: PDF & text to MP3 + SRT, 300+ voices",
+   "description": "Convert text, PDF, Word, PowerPoint or any web page into natural MP3 voiceovers and audiobooks. 300+ neural voices, 70+ languages, SRT/VTT subtitles and word timings.",
+   "price": "$0.004 per 1,000 characters",
+   "price_note": "A 10-page document (about 30,000 characters) costs about $0.12.",
+   "who": [
+    "Video creators needing voiceovers",
+    "E-learning and course creators",
+    "Audiobook and accessibility projects",
+    "Developers and AI agents needing a TTS API"
+   ],
+   "features": [
+    "300+ neural voices in 70+ languages, auto language detection",
+    "Input: text, PDF, DOCX, PPTX or any web page URL",
+    "MP3 output with SRT/VTT subtitles and word timings",
+    "Speed, pitch and volume control",
+    "Batch many texts in one run",
+    "No API key or account at a TTS provider needed"
+   ],
+   "steps": [
+    "Paste text or give document/web page URLs.",
+    "Pick a voice (or let it detect the language).",
+    "Download MP3 files with matching subtitles."
+   ],
+   "alternatives": [
+    "ElevenLabs",
+    "Google Cloud TTS",
+    "Amazon Polly",
+    "Speechify"
+   ],
+   "faq": [
+    [
+     "How much does it cost?",
+     "$0.004 per 1,000 characters, about 40 times cheaper than premium voice APIs for long texts."
+    ],
+    [
+     "Can it read PDFs?",
+     "Yes: PDF, Word, PowerPoint and web pages are cleaned up and read aloud."
+    ],
+    [
+     "Does it make subtitles?",
+     "Yes, SRT and VTT subtitles plus optional word timings, perfect for videos."
+    ],
+    [
+     "Which languages?",
+     "70+ languages with 300+ voices; the language is detected automatically."
+    ],
+    [
+     "Can I use it commercially?",
+     "Check the voice provider terms for your use case; the output files are yours to download."
+    ]
+   ],
+   "seo_keywords": [
+    "text to speech api",
+    "pdf to mp3",
+    "pdf to audiobook",
+    "tts with srt subtitles",
+    "elevenlabs alternative cheap"
+   ],
+   "leads": {
+    "queries": [
+     "text to speech pdf",
+     "pdf to audiobook",
+     "pdf to mp3",
+     "edge-tts",
+     "text to speech subtitles",
+     "tts api cheap",
+     "convert article to audio"
+    ],
+    "must": [
+     "speech",
+     "tts",
+     "audiobook",
+     "voiceover",
+     "read aloud",
+     "mp3",
+     "voice"
+    ],
+    "se_sites": [
+     "stackoverflow",
+     "softwarerecs",
+     "superuser"
+    ]
+   },
+   "example_input": {
+    "text": "Welcome to this short demo. This voice was generated from plain text.",
+    "subtitles": "srt"
+   }
+  },
+  {
+   "slug": "ai-citation-checker",
+   "name": "AI Citation Checker",
+   "h1": "Detect fake and hallucinated references in AI-written text",
+   "title": "AI Citation Checker: detect fake ChatGPT references (DOI, papers, books)",
+   "description": "Verify every reference in AI-written text: DOIs, scientific papers, books, links and US case law. Flags fabricated or wrong citations and returns the corrected reference.",
+   "price": "$0.01 per reference checked",
+   "price_note": "A 40-reference bibliography costs $0.40. References that cannot be checked are free.",
+   "who": [
+    "Students, researchers and teachers",
+    "Editors, journals and publishers",
+    "Law firms checking AI-drafted briefs",
+    "AI apps that need a citation guardrail"
+   ],
+   "features": [
+    "Checks DOIs, papers (Crossref, OpenAlex, arXiv), books (ISBN) and links",
+    "US case law check via CourtListener",
+    "Detects invented titles, wrong authors, wrong years and retracted papers",
+    "Returns the corrected reference in APA style",
+    "Works on raw text: it finds the references for you",
+    "API, n8n, Make and AI-agent ready"
+   ],
+   "steps": [
+    "Paste the AI-written text or the reference list.",
+    "Run the check.",
+    "Get a verdict per reference with the corrected citation."
+   ],
+   "alternatives": [
+    "Manual Google Scholar checks",
+    "Scite",
+    "Zotero lookups"
+   ],
+   "faq": [
+    [
+     "Why does ChatGPT invent references?",
+     "Language models generate plausible-looking citations from patterns; titles, authors or DOIs can be partly or fully made up. Each one must be checked against a real database."
+    ],
+    [
+     "How much does it cost?",
+     "$0.01 per reference checked. References that cannot be verified are not charged."
+    ],
+    [
+     "Is there a free version?",
+     "Yes: the free checker on this site verifies up to 15 references with DOIs or titles directly in your browser."
+    ],
+    [
+     "Does it check legal citations?",
+     "Yes, US case law citations are checked against CourtListener."
+    ],
+    [
+     "Can I check a whole thesis?",
+     "Yes: paste the full text, the checker extracts every reference automatically."
+    ]
+   ],
+   "seo_keywords": [
+    "fake citation checker",
+    "check chatgpt references",
+    "hallucinated references detector",
+    "verify doi references",
+    "citation checker api"
+   ],
+   "free_tool": "fake-citation-checker",
+   "leads": {
+    "queries": [
+     "fake references chatgpt",
+     "hallucinated citations",
+     "verify references doi",
+     "check bibliography",
+     "citation verification",
+     "chatgpt invented sources",
+     "validate doi"
+    ],
+    "must": [
+     "citation",
+     "reference",
+     "bibliograph",
+     "doi",
+     "hallucinat",
+     "source"
+    ],
+    "se_sites": [
+     "academia",
+     "stackoverflow",
+     "softwarerecs",
+     "law"
+    ]
+   },
+   "example_input": {
+    "text": "References\n1. Vaswani, A. et al. (2017). Attention is all you need. NeurIPS.\n2. Smith, J. (2021). A made-up study on quantum gardening. Journal of Imaginary Results, 12(3), 45-67."
+   }
+  },
+  {
+   "slug": "audio-to-text-ai",
+   "name": "Audio & Video to Text",
+   "h1": "Fast Whisper transcription of audio, video and podcasts",
+   "title": "Audio to Text API: Whisper transcription, SRT, podcasts, $0.004/min",
+   "description": "Transcribe audio, video and podcasts to text, SRT and VTT subtitles and AI-ready chunks with Whisper large-v3 turbo. 99 languages, pay per minute.",
+   "price": "$0.004 per audio minute",
+   "price_note": "A 1-hour podcast costs $0.24.",
+   "who": [
+    "Podcasters and journalists",
+    "Researchers transcribing interviews",
+    "Developers building RAG over audio",
+    "No-code automations and AI agents"
+   ],
+   "features": [
+    "Whisper large-v3 turbo, 99 languages",
+    "Text, SRT, VTT and AI-ready chunks",
+    "Podcast RSS feeds: transcribe whole shows",
+    "Custom vocabulary for names and jargon",
+    "Audio and video files from any URL"
+   ],
+   "steps": [
+    "Give audio/video URLs or a podcast RSS feed.",
+    "Choose output formats.",
+    "Get transcripts and subtitles."
+   ],
+   "alternatives": [
+    "Otter.ai",
+    "Rev",
+    "AssemblyAI",
+    "OpenAI Whisper API"
+   ],
+   "faq": [
+    [
+     "How much does it cost?",
+     "$0.004 per minute, a 1-hour file costs $0.24."
+    ],
+    [
+     "Which languages?",
+     "99 languages supported by Whisper large-v3 turbo."
+    ],
+    [
+     "Can it transcribe a whole podcast?",
+     "Yes, give the RSS feed and the number of episodes."
+    ],
+    [
+     "Does it make subtitles?",
+     "Yes, SRT and VTT."
+    ]
+   ],
+   "seo_keywords": [
+    "whisper transcription api",
+    "podcast transcription api",
+    "audio to text api cheap",
+    "video to srt"
+   ],
+   "leads": {
+    "queries": [
+     "transcribe podcast",
+     "whisper api cheap",
+     "transcribe audio to srt",
+     "bulk transcription",
+     "transcribe interviews"
+    ],
+    "must": [
+     "transcri",
+     "whisper",
+     "speech to text",
+     "srt"
+    ],
+    "se_sites": [
+     "stackoverflow",
+     "softwarerecs"
+    ]
+   },
+   "example_input": {
+    "sources": [
+     "https://example.com/episode.mp3"
+    ]
+   }
+  },
+  {
+   "slug": "video-to-ai",
+   "name": "Video to AI",
+   "h1": "Turn any video into AI-ready data: transcript + keyframes",
+   "title": "Video to AI: transcript + keyframes timeline for multimodal RAG",
+   "description": "Turn any video into AI-ready data: Whisper transcript, scene keyframes and a timeline aligning what is seen with what is said. For multimodal LLMs, RAG and agents.",
+   "price": "$0.008 per video minute",
+   "price_note": "A 30-minute video costs $0.24.",
+   "who": [
+    "Developers building video RAG",
+    "AI agents that need to 'watch' videos",
+    "Researchers analysing video content"
+   ],
+   "features": [
+    "Transcript aligned with scene keyframes",
+    "Scene-change detection",
+    "Timeline JSON ready for multimodal LLMs",
+    "Chunks for RAG and vector databases"
+   ],
+   "steps": [
+    "Give video URLs.",
+    "Set the number of keyframes.",
+    "Feed the timeline to your LLM or vector database."
+   ],
+   "alternatives": [
+    "Twelve Labs",
+    "Custom ffmpeg + Whisper pipelines"
+   ],
+   "faq": [
+    [
+     "How much does it cost?",
+     "$0.008 per video minute."
+    ],
+    [
+     "What do I get?",
+     "A transcript, keyframe images and a timeline linking each frame to what is said."
+    ]
+   ],
+   "seo_keywords": [
+    "video rag",
+    "video to llm",
+    "multimodal rag video",
+    "extract keyframes transcript"
+   ],
+   "leads": {
+    "queries": [
+     "video rag",
+     "llm watch video",
+     "keyframes transcript",
+     "multimodal rag video",
+     "chat with video"
+    ],
+    "must": [
+     "video",
+     "frame"
+    ],
+    "se_sites": [
+     "stackoverflow"
+    ]
+   },
+   "example_input": {
+    "sources": [
+     "https://example.com/video.mp4"
+    ]
+   }
+  },
+  {
+   "slug": "doc-to-ai",
+   "name": "Document to AI Markdown",
+   "h1": "Convert PDF, Word and PowerPoint to clean Markdown for AI",
+   "title": "PDF, Word, PowerPoint to Markdown for AI & RAG (with chunks)",
+   "description": "Convert PDF, DOCX, PPTX, XLSX, CSV and HTML into clean Markdown and token-sized chunks with heading context, ready for RAG, embeddings and AI agents. Tables preserved.",
+   "price": "$0.001 per page",
+   "price_note": "A 300-page document costs $0.30.",
+   "who": [
+    "Developers building RAG",
+    "AI agents reading documents",
+    "Teams migrating docs to knowledge bases"
+   ],
+   "features": [
+    "PDF, DOCX, PPTX, XLSX, CSV, HTML",
+    "Clean Markdown with tables preserved",
+    "Token-sized chunks with heading context",
+    "Page markers for citations"
+   ],
+   "steps": [
+    "Give document URLs.",
+    "Pick Markdown or chunks.",
+    "Load into your vector database or LLM."
+   ],
+   "alternatives": [
+    "LlamaParse",
+    "Unstructured",
+    "Docling",
+    "Marker"
+   ],
+   "faq": [
+    [
+     "How much does it cost?",
+     "$0.001 per page."
+    ],
+    [
+     "Are tables kept?",
+     "Yes, as Markdown tables."
+    ],
+    [
+     "Is there a free version?",
+     "Yes: the free PDF to text converter on this site extracts clean text and Markdown from PDFs directly in your browser. The robot adds bulk processing, Word/PowerPoint/Excel, chunks and an API."
+    ]
+   ],
+   "seo_keywords": [
+    "pdf to markdown api",
+    "docx to markdown llm",
+    "rag chunking api"
+   ],
+   "leads": {
+    "queries": [
+     "pdf to markdown",
+     "docx to markdown",
+     "chunk pdf for rag",
+     "pptx to markdown",
+     "parse pdf tables for llm"
+    ],
+    "must": [
+     "markdown",
+     "chunk",
+     "rag",
+     "pdf",
+     "docx",
+     "pptx"
+    ],
+    "se_sites": [
+     "stackoverflow"
+    ]
+   },
+   "example_input": {
+    "documentUrls": [
+     "https://arxiv.org/pdf/1706.03762"
+    ]
+   },
+   "free_tool": "pdf-to-text"
+  },
+  {
+   "slug": "scan-to-ai",
+   "name": "Scan to AI (OCR)",
+   "h1": "OCR scanned PDFs and photos into structured Markdown",
+   "title": "Scanned PDF & Image to Markdown for AI (OCR, tables, chunks)",
+   "description": "OCR for scanned PDFs, photos of documents, invoices and screenshots: structured Markdown with headings and tables plus AI-ready chunks for RAG.",
+   "price": "$0.003 per page",
+   "price_note": "A 100-page scanned archive costs $0.30.",
+   "who": [
+    "Teams digitising paper archives",
+    "Developers building RAG over scans",
+    "Invoice and document automation"
+   ],
+   "features": [
+    "OCR for scanned PDFs and images",
+    "Headings and tables rebuilt as Markdown",
+    "Many languages",
+    "AI-ready chunks"
+   ],
+   "steps": [
+    "Give scan or image URLs.",
+    "Choose OCR languages.",
+    "Get structured Markdown and chunks."
+   ],
+   "alternatives": [
+    "Google Document AI",
+    "AWS Textract",
+    "Tesseract scripts"
+   ],
+   "faq": [
+    [
+     "How much does it cost?",
+     "$0.003 per page."
+    ],
+    [
+     "Does it keep tables?",
+     "Yes, tables are rebuilt as Markdown."
+    ]
+   ],
+   "seo_keywords": [
+    "ocr pdf to markdown",
+    "scanned pdf to text api",
+    "ocr tables api"
+   ],
+   "leads": {
+    "queries": [
+     "ocr scanned pdf",
+     "ocr pdf tables",
+     "scanned pdf to text",
+     "ocr to markdown"
+    ],
+    "must": [
+     "ocr",
+     "scan"
+    ],
+    "se_sites": [
+     "stackoverflow",
+     "softwarerecs"
+    ]
+   },
+   "example_input": {
+    "sources": [
+     "https://example.com/scan.pdf"
+    ]
+   }
+  },
+  {
+   "slug": "website-screenshot-api",
+   "name": "Website Screenshot API",
+   "h1": "Screenshot any website: full page, mobile or PDF, without cookie banners",
+   "title": "Website Screenshot API: full-page, mobile and PDF screenshots, no cookie banners",
+   "description": "Capture any web page as PNG, JPEG, WebP or PDF: full page with lazy images, desktop, mobile or tablet, cookie banners and chat widgets hidden, ads blocked. $4 per 1,000 screenshots, failed pages are free.",
+   "price": "$0.004 per screenshot",
+   "price_note": "$4 per 1,000 screenshots plus $0.002 per run. Blocked pages, errors and timeouts are free.",
+   "who": [
+    "Developers who need screenshots in an app or a report",
+    "SEO and marketing agencies (site audits, competitor monitoring)",
+    "No-code automations (n8n, Make, Zapier)",
+    "AI agents that need to see a web page"
+   ],
+   "features": [
+    "Full-page screenshots, including images that load on scroll",
+    "Desktop, mobile (iPhone) and tablet (iPad), retina 2x or 3x",
+    "PNG, JPEG, WebP or PDF (A4, Letter...)",
+    "Cookie banners, chat bubbles, survey and newsletter pop-ups hidden; ads and trackers blocked",
+    "One element only (CSS selector), dark mode, custom CSS",
+    "HTML to image: social cards, invoices, certificates"
+   ],
+   "steps": [
+    "Paste the URLs of the pages, or a link to a list of URLs.",
+    "Choose the format and device, or keep the defaults (PNG, full page, desktop).",
+    "Download the images, or get their links by API in seconds."
+   ],
+   "alternatives": [
+    "ScreenshotOne",
+    "Urlbox",
+    "ApiFlash",
+    "ScreenshotAPI.net"
+   ],
+   "faq": [
+    [
+     "How much does it cost?",
+     "$0.004 per screenshot delivered ($4 per 1,000), plus $0.002 per run. Errors, blocked pages and timeouts are free. New Apify accounts get free monthly credit to test it."
+    ],
+    [
+     "Does it remove cookie banners?",
+     "Yes. Banners of the common consent tools (OneTrust, Cookiebot, Didomi, Quantcast, Usercentrics...) and chat bubbles are hidden before the capture. Nothing is clicked or accepted."
+    ],
+    [
+     "Can I take a full-page screenshot?",
+     "Yes, it is the default: the page is scrolled first so lazy-loaded images appear, then captured from top to bottom."
+    ],
+    [
+     "Can I use it from n8n, Make or Zapier?",
+     "Yes, through the official Apify node or app, or a simple HTTP request to the Apify API."
+    ],
+    [
+     "What about sites that block robots?",
+     "They are reported as blocked and not charged. The tool does not try to get around protections."
+    ]
+   ],
+   "seo_keywords": [
+    "website screenshot api",
+    "full page screenshot api",
+    "url to image api",
+    "html to image api",
+    "webpage to pdf api",
+    "screenshotone alternative"
+   ],
+   "leads": {
+    "queries": [
+     "screenshot api",
+     "full page screenshot",
+     "website screenshot",
+     "url to image",
+     "html to image",
+     "webpage to pdf",
+     "screenshot of website programmatically",
+     "capture web page as image"
+    ],
+    "must": [
+     "screenshot",
+     "html to image",
+     "url to image",
+     "html to png",
+     "to pdf",
+     "capture"
+    ],
+    "se_sites": [
+     "stackoverflow",
+     "softwarerecs",
+     "webmasters"
+    ]
+   },
+   "example_input": {
+    "urls": [
+     {
+      "url": "https://apify.com"
+     }
+    ],
+    "format": "png",
+    "fullPage": true,
+    "device": "mobile"
+   }
+  }
+ ]
 }
