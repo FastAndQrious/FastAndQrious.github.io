@@ -157,8 +157,10 @@ def footer(lang: str = "en") -> str:
     disclose = ("Links to Apify may contain a referral code: it costs you nothing and supports this project."
                 if lang == "en" else
                 "Les liens vers Apify peuvent contenir un code de parrainage : cela ne vous coûte rien et soutient ce projet.")
-    free = (f'<a href="{url("tools/fake-citation-checker/")}">Fake citation checker</a> · '
+    free = (f'<a href="{url("tools/pdf-to-text/")}">PDF to text converter</a> · '
+            f'<a href="{url("tools/fake-citation-checker/")}">Fake citation checker</a> · '
             f'<a href="{url("tools/srt-vtt-converter/")}">SRT ↔ VTT converter</a> · '
+            f'<a href="{url("fr/convertir-pdf-en-texte/")}">Convertir un PDF en texte</a> · '
             f'<a href="{url("fr/verificateur-citations/")}">Vérificateur de citations</a> · '
             f'<a href="{url("fr/convertisseur-srt-vtt/")}">Convertisseur SRT VTT</a>')
     return f"""</main>
@@ -292,6 +294,7 @@ make documents readable by AI. Run them in one click, by API, from n8n or Make, 
 </div></section>
 <section id="tools"><div class="wrap"><h2>The robots</h2><div class="grid">{''.join(card(p) for p in PRODUCTS)}</div></div></section>
 <section><div class="wrap"><h2>Free online tools</h2><div class="grid">
+<div class="card"><span class="tag">Free</span><h3><a href="{url('tools/pdf-to-text/')}">PDF to text &amp; Markdown</a></h3><p>Extract clean text from any PDF, ready for ChatGPT. Runs in your browser, nothing is uploaded.</p></div>
 <div class="card"><span class="tag">Free</span><h3><a href="{url('tools/fake-citation-checker/')}">Fake citation checker</a></h3><p>Paste a bibliography written with ChatGPT and see which references really exist.</p></div>
 <div class="card"><span class="tag">Free</span><h3><a href="{url('tools/srt-vtt-converter/')}">SRT ↔ VTT converter</a></h3><p>Convert subtitles, shift their timing or extract the text, right in your browser.</p></div>
 </div></div></section>
@@ -306,21 +309,23 @@ make documents readable by AI. Run them in one click, by API, from n8n or Make, 
 
 def tools_index() -> None:
     body = head("Free online tools: fake citation checker, SRT to VTT converter | " + SITE["name"],
-                "Free browser tools: check if references written by ChatGPT are real, convert SRT and VTT subtitles, shift timings.",
+                "Free browser tools: PDF to text and Markdown, check if references written by ChatGPT are real, convert SRT and VTT subtitles.",
                 "tools/", alternates={"en": "tools/", "fr": "fr/"}) + nav() + f"""
 <section class="hero"><div class="wrap"><span class="kicker">Free · no sign-up</span><h1>Free online tools</h1>
 <p class="lead">Small, fast tools that run in your browser. Need more volume or automation? Each one has a big brother robot.</p></div></section>
 <section><div class="wrap"><div class="grid">
+<div class="card"><h3><a href="{url('tools/pdf-to-text/')}">PDF to text &amp; Markdown converter</a></h3><p>Clean text with headings, lists and tables. Nothing is uploaded.</p></div>
 <div class="card"><h3><a href="{url('tools/fake-citation-checker/')}">Fake citation checker</a></h3><p>Detect hallucinated references in AI-written text (Crossref + OpenAlex).</p></div>
 <div class="card"><h3><a href="{url('tools/srt-vtt-converter/')}">SRT ↔ VTT converter</a></h3><p>Convert, shift timings, extract text. Nothing is uploaded.</p></div>
 </div></div></section>""" + footer()
     write("tools/", body)
     body = head("Outils gratuits en ligne : vérificateur de citations, convertisseur SRT VTT | " + SITE["name"],
-                "Outils gratuits dans le navigateur : vérifier si les références écrites par ChatGPT existent, convertir des sous-titres SRT et VTT.",
+                "Outils gratuits dans le navigateur : convertir un PDF en texte, vérifier si les références écrites par ChatGPT existent, convertir des sous-titres SRT et VTT.",
                 "fr/", lang="fr", alternates={"en": "tools/", "fr": "fr/"}) + nav("fr") + f"""
 <section class="hero"><div class="wrap"><span class="kicker">Gratuit · sans inscription</span><h1>Outils gratuits en ligne</h1>
 <p class="lead">Des outils simples qui tournent dans votre navigateur.</p></div></section>
 <section><div class="wrap"><div class="grid">
+<div class="card"><h3><a href="{url('fr/convertir-pdf-en-texte/')}">Convertir un PDF en texte ou Markdown</a></h3><p>Titres, listes et tableaux conservés. Rien n'est envoyé.</p></div>
 <div class="card"><h3><a href="{url('fr/verificateur-citations/')}">Vérificateur de fausses citations</a></h3><p>Repérez les références inventées par ChatGPT dans un mémoire ou un article.</p></div>
 <div class="card"><h3><a href="{url('fr/convertisseur-srt-vtt/')}">Convertisseur SRT ↔ VTT</a></h3><p>Convertir, décaler, extraire le texte de sous-titres.</p></div>
 </div></div></section>""" + footer("fr")
@@ -388,6 +393,108 @@ SUBS = {
         "upsell": "Pas encore de sous-titres ? <b>AI Auto Captions</b> incruste des sous-titres animés façon TikTok dans votre vidéo, et <b>Audio &amp; Video to Text</b> crée des fichiers SRT/VTT à partir de n'importe quel audio.",
     },
 }
+
+
+PDFTOOL = {
+    "en": {
+        "path": "tools/pdf-to-text/", "lang": "en",
+        "title": "PDF to Text Converter – Free, No Upload (PDF to Markdown)",
+        "desc": "Convert PDF to text or Markdown for free, right in your browser: nothing is uploaded. Keeps headings, lists and tables, repairs broken lines, removes headers and page numbers. Ready for ChatGPT and Claude.",
+        "h1": "PDF to Text & Markdown Converter",
+        "lead": "Get clean, copy-ready text out of any PDF in seconds. Your file never leaves your computer: the conversion runs in your browser. Headings, lists and simple tables are kept, broken lines and hyphens are repaired, headers and page numbers are removed.",
+        "kicker": "Free · private · no sign-up",
+        "drop": "Drop your PDF here or click to choose", "drop_sub": "Several files at once are fine. Nothing is uploaded.",
+        "md": "Markdown (for AI, Notion, Obsidian)", "txt": "Plain text",
+        "headers": "Remove headers, footers & page numbers", "markers": "Mark page breaks", "pages": "Pages (e.g. 1-5, 8)",
+        "howto": [("Drop your PDF", "Drag one or several PDFs onto the box, or click to pick them. Password-protected files are supported."),
+                  ("Pick the format", "Markdown keeps titles, lists and tables (ideal for ChatGPT, Claude, Notion). Plain text is the simplest."),
+                  ("Copy or download", "Copy the text in one click or download it as a .md or .txt file. The word and AI-token count tells you if it fits in a chat.")],
+        "why_title": "Why PDF to Markdown for AI?",
+        "why": "Chatbots and RAG pipelines understand structure: a heading marked with # or a real table helps them answer better than a wall of text with broken lines. Converting to Markdown first also cuts tokens and avoids the line breaks, page numbers and running headers that confuse models.",
+        "faq": [("Is it really free?", "Yes. No sign-up and no page limit: your own computer does the work, so very large PDFs simply take a little longer."),
+                ("Are my PDFs uploaded somewhere?", "No. The PDF is read by your browser with the open-source pdf.js library and never sent to a server. You can even disconnect from the Internet once the page is loaded."),
+                ("Why is the result empty?", "Your PDF is probably scanned: the pages are pictures without a text layer. Text has to be recognised with OCR first; the Scan to AI robot does that."),
+                ("Are tables and headings kept?", "Headings (detected from the font size), bullet and numbered lists and simple tables are rebuilt in Markdown. Complex tables with merged cells are better handled by the Doc to AI robot."),
+                ("How do I use the text with ChatGPT or Claude?", "Choose Markdown, click Copy and paste it into your chat. The token counter shows whether the document fits in one message; if not, use the page selector to send it in parts."),
+                ("Can I convert hundreds of PDFs automatically?", "Yes: the Doc to AI robot converts PDF, Word, PowerPoint and Excel files in bulk, by API, n8n or Make, into Markdown and AI-ready chunks, for $1 per 1,000 pages.")],
+        "upsell": "<b>Hundreds of files, Word or PowerPoint, chunks for RAG?</b> The <b>Doc to AI</b> robot does it in bulk by API, n8n or Make, with tables preserved, for $1 per 1,000 pages.",
+        "scan_cta": "Scan to AI (OCR) →", "doc_cta": "Doc to AI →",
+    },
+    "fr": {
+        "path": "fr/convertir-pdf-en-texte/", "lang": "fr",
+        "title": "Convertir un PDF en texte – gratuit, sans envoi (PDF en Markdown)",
+        "desc": "Convertissez un PDF en texte ou en Markdown gratuitement, directement dans votre navigateur : rien n'est envoyé. Titres, listes et tableaux conservés, lignes coupées réparées, en-têtes et numéros de page supprimés.",
+        "h1": "Convertir un PDF en texte ou en Markdown",
+        "lead": "Récupérez en quelques secondes le texte propre de n'importe quel PDF. Votre fichier ne quitte jamais votre ordinateur : la conversion se fait dans votre navigateur. Titres, listes et tableaux simples sont conservés, les lignes et mots coupés sont recollés, les en-têtes et numéros de page supprimés.",
+        "kicker": "Gratuit · confidentiel · sans inscription",
+        "drop": "Déposez votre PDF ici ou cliquez pour le choisir", "drop_sub": "Plusieurs fichiers à la fois, c'est possible. Rien n'est envoyé.",
+        "md": "Markdown (pour l'IA, Notion, Obsidian)", "txt": "Texte brut",
+        "headers": "Supprimer en-têtes, pieds de page et numéros", "markers": "Marquer les changements de page", "pages": "Pages (ex. 1-5, 8)",
+        "howto": [("Déposez votre PDF", "Glissez un ou plusieurs PDF dans le cadre, ou cliquez pour les choisir. Les fichiers protégés par mot de passe sont acceptés."),
+                  ("Choisissez le format", "Le Markdown garde les titres, listes et tableaux (idéal pour ChatGPT, Claude, Notion). Le texte brut est le plus simple."),
+                  ("Copiez ou téléchargez", "Copiez le texte en un clic ou téléchargez-le en .md ou .txt. Le compteur de mots et de tokens IA indique s'il tient dans une conversation.")],
+        "why_title": "Pourquoi convertir un PDF en Markdown pour l'IA ?",
+        "why": "Les chatbots et les systèmes RAG comprennent la structure : un titre marqué par # ou un vrai tableau les aide à mieux répondre qu'un bloc de texte aux lignes coupées. Passer par le Markdown réduit aussi le nombre de tokens et supprime les sauts de ligne, numéros de page et en-têtes qui perturbent les modèles.",
+        "faq": [("C'est vraiment gratuit ?", "Oui. Sans inscription et sans limite de pages : c'est votre ordinateur qui travaille, les très gros PDF prennent donc simplement un peu plus de temps."),
+                ("Mes PDF sont-ils envoyés quelque part ?", "Non. Le PDF est lu par votre navigateur avec la bibliothèque libre pdf.js et n'est jamais envoyé sur un serveur. Vous pouvez même vous déconnecter d'Internet une fois la page chargée."),
+                ("Pourquoi le résultat est-il vide ?", "Votre PDF est sans doute scanné : les pages sont des images sans couche texte. Il faut d'abord reconnaître le texte par OCR, ce que fait le robot Scan to AI."),
+                ("Les tableaux et les titres sont-ils conservés ?", "Les titres (repérés par la taille de police), les listes à puces et numérotées et les tableaux simples sont reconstruits en Markdown. Les tableaux complexes à cellules fusionnées sont mieux traités par le robot Doc to AI."),
+                ("Comment utiliser le texte avec ChatGPT ou Claude ?", "Choisissez Markdown, cliquez sur Copier et collez dans votre conversation. Le compteur de tokens indique si le document tient en un message ; sinon, utilisez le choix des pages pour l'envoyer en plusieurs parties."),
+                ("Puis-je convertir des centaines de PDF automatiquement ?", "Oui : le robot Doc to AI convertit en masse des PDF, Word, PowerPoint et Excel, par API, n8n ou Make, en Markdown et en morceaux prêts pour l'IA, pour 1 $ les 1 000 pages.")],
+        "upsell": "<b>Des centaines de fichiers, du Word ou du PowerPoint, des morceaux pour un RAG ?</b> Le robot <b>Doc to AI</b> le fait en masse par API, n8n ou Make, tableaux conservés, pour 1 $ les 1 000 pages.",
+        "scan_cta": "Scan to AI (OCR) →", "doc_cta": "Doc to AI →",
+    },
+}
+
+
+def pdf_pages() -> None:
+    alts = {"en": PDFTOOL["en"]["path"], "fr": PDFTOOL["fr"]["path"]}
+    for lang, c in PDFTOOL.items():
+        faq, faq_ld = faq_block(c["faq"])
+        howto_ld = {"@context": "https://schema.org", "@type": "HowTo", "name": c["h1"], "inLanguage": lang,
+                    "step": [{"@type": "HowToStep", "position": i + 1, "name": n, "text": d} for i, (n, d) in enumerate(c["howto"])]}
+        body = head(c["title"], c["desc"], c["path"], lang=lang, alternates=alts,
+                    jsonld=[tool_ld(c["h1"], c["desc"], c["path"], lang), howto_ld, faq_ld], og_image=og_for("doc-to-ai")) + nav(lang) + f"""
+<section class="hero" style="padding-bottom:16px"><div class="wrap">
+<span class="kicker">{e(c['kicker'])}</span>
+<h1>{e(c['h1'])}</h1><p class="lead">{e(c['lead'])}</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="tool">
+<input type="file" id="pt-file" class="sr" accept="application/pdf,.pdf" multiple>
+<label class="drop" id="pt-drop" for="pt-file"><span class="ico" aria-hidden="true">📄</span><strong>{e(c['drop'])}</strong><span class="sub">{e(c['drop_sub'])}</span></label>
+<div class="options">
+<label><input type="radio" name="pt-format" id="pt-md" checked> {e(c['md'])}</label>
+<label><input type="radio" name="pt-format" id="pt-txt"> {e(c['txt'])}</label>
+<label><input type="checkbox" id="pt-headers" checked> {e(c['headers'])}</label>
+<label><input type="checkbox" id="pt-markers"> {e(c['markers'])}</label>
+<label>{e(c['pages'])} <input type="text" id="pt-range" inputmode="numeric" placeholder="1-5, 8"></label>
+</div>
+<form class="pw" id="pt-password" onsubmit="return false"><span id="pt-password-label"></span><input type="password" id="pt-password-input" autocomplete="off"><button class="btn primary" id="pt-password-btn" type="button">OK</button></form>
+<div class="progress" id="pt-progress"><i></i></div>
+<p class="note" id="pt-status" aria-live="polite"></p>
+<div class="upsell" id="pt-scan" style="display:none"><span id="pt-scan-text"></span><div class="btn-row" style="margin-top:10px">
+<a class="btn primary" href="{e(apify('scan-to-ai', 'pdf-tool-scan-' + lang))}" rel="sponsored noopener">{e(c['scan_cta'])}</a></div></div>
+<div id="pt-results">
+<p class="statsline" id="pt-stats"></p>
+<label class="sr" for="pt-output">Result</label>
+<textarea id="pt-output" spellcheck="false"></textarea>
+<div class="toolbar"><button class="btn primary" id="pt-copy" type="button">Copy</button>
+<button class="btn ghost" id="pt-download" type="button">Download</button></div>
+</div>
+<div class="upsell" id="pt-upsell" style="display:none">{c['upsell']}<div class="btn-row" style="margin-top:10px">
+<a class="btn primary" href="{e(apify('doc-to-ai', 'pdf-tool-' + lang))}" rel="sponsored noopener">{e(c['doc_cta'])}</a>
+<a class="btn ghost" href="{e(apify('scan-to-ai', 'pdf-tool-' + lang))}" rel="sponsored noopener">{e(c['scan_cta'])}</a></div></div>
+</div></div></section>
+<section><div class="wrap two">
+<div><h2>{'How it works' if lang == 'en' else 'Comment ça marche'}</h2><ol class="steps">{''.join(f'<li><b>{e(n)}</b><br>{e(d)}</li>' for n, d in c['howto'])}</ol></div>
+<div><h2>{e(c['why_title'])}</h2><p>{e(c['why'])}</p></div>
+</div></section>
+<section><div class="wrap"><h2>FAQ</h2>{faq}</div></section>
+<section><div class="wrap"><div class="cta-band"><div>{c['upsell']}</div>
+<a class="btn primary" href="{e(apify('doc-to-ai', 'pdf-tool-band-' + lang))}" rel="sponsored noopener">{e(c['doc_cta'])}</a></div></div></section>
+<script src="{asset('static/pdflayout.js')}"></script>
+<script type="module" src="{asset('static/pdftool.js')}"></script>
+""" + footer(lang)
+        write(c["path"], body)
 
 
 def faq_block(items) -> tuple[str, dict]:
@@ -473,12 +580,14 @@ def extras() -> None:
         lines.append(f"- [{p['name']}]({absurl(p['slug'] + '/')}): {p['description']} Price: {p['price']}. "
                      f"Apify Actor: `{USER}/{p['slug']}` (https://apify.com/{USER}/{p['slug']})")
     lines += ["", "## Free tools", "",
+              f"- [PDF to text & Markdown converter]({absurl(PDFTOOL['en']['path'])}): {PDFTOOL['en']['desc']}",
               f"- [Fake citation checker]({absurl(CITATION['en']['path'])}): {CITATION['en']['desc']}",
               f"- [SRT/VTT converter]({absurl(SUBS['en']['path'])}): {SUBS['en']['desc']}", ""]
     (OUT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
 
     paths = [""] + [p["slug"] + "/" for p in PRODUCTS] + ["tools/", "fr/", CITATION["en"]["path"], CITATION["fr"]["path"],
-                                                           SUBS["en"]["path"], SUBS["fr"]["path"]]
+                                                           SUBS["en"]["path"], SUBS["fr"]["path"],
+                                                           PDFTOOL["en"]["path"], PDFTOOL["fr"]["path"]]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{e(absurl(p))}</loc><lastmod>{TODAY}</lastmod></url>" for p in paths]
     sm.append("</urlset>")
@@ -503,6 +612,7 @@ def main() -> None:
     tools_index()
     citation_pages()
     subtitle_pages()
+    pdf_pages()
     extras()
     n = sum(1 for _ in OUT.rglob("*.html"))
     print(f"Site built: {n} pages in {OUT} (base {SITE['base_url']}, affiliate {'on' if SITE['affiliate_code'] else 'off'}, "
