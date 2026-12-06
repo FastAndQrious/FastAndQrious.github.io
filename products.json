@@ -771,6 +771,101 @@
     "fullPage": true,
     "device": "mobile"
    }
+  },
+  {
+   "slug": "image-downloader-uploader",
+   "name": "Image Downloader & Uploader",
+   "h1": "Download every image of a dataset or a list of links to S3, R2 or a ZIP",
+   "title": "Bulk Image Downloader: dataset or URL list to S3, Cloudflare R2 or ZIP",
+   "description": "Download the images of any scraper's results or a list of links and save them to Apify storage, Amazon S3, Cloudflare R2, Backblaze B2 or ZIP files. Resize and convert to WebP, JPEG or AVIF. $1 per 1,000 images, failures are free.",
+   "price": "$0.001 per image",
+   "price_note": "$1 per 1,000 images (files over 1 MB count once per started MB) plus $0.0005 per run. Failed, blocked, too small and duplicate images are free.",
+   "who": [
+    "E-commerce teams moving product photos to their own storage or CDN",
+    "Scraping pipelines (Instagram, Amazon, Google Maps, real estate...) that need the image files, not only links",
+    "AI and machine-learning teams building image datasets",
+    "No-code automations (n8n, Make, Zapier)"
+   ],
+   "features": [
+    "Reads image links from any dataset, JSON items or a pasted list; finds them automatically if you don't say where",
+    "Saves to the Apify key-value store, Amazon S3, Cloudflare R2, Backblaze B2, DigitalOcean Spaces, Wasabi or MinIO",
+    "ZIP download, split in parts for big runs",
+    "Resize and convert to WebP, JPEG, PNG or AVIF; photos turned upright, transparency handled",
+    "File names from any field: {item.sku}/{n}{ext}",
+    "Error pages, login pages, icons and dead links reported and never charged"
+   ],
+   "steps": [
+    "Pick the dataset of your scraper (or paste image links).",
+    "Choose where to save: Apify storage, your S3/R2 bucket or a ZIP.",
+    "Get a new link for every image, or download the ZIP."
+   ],
+   "alternatives": [
+    "Dataset Image Downloader & Uploader",
+    "Bulk Image Downloader browser extensions",
+    "wget or curl scripts",
+    "Python scripts with boto3"
+   ],
+   "faq": [
+    [
+     "How much does it cost?",
+     "$0.001 per image saved ($1 per 1,000), plus $0.0005 per run. Files over 1 MB count once per started MB. Failed, blocked, too small and duplicate images are free. New Apify accounts get free monthly credit to test it."
+    ],
+    [
+     "Can it upload to Cloudflare R2 or Backblaze B2?",
+     "Yes. Any S3-compatible storage works: Amazon S3, Cloudflare R2, Backblaze B2, DigitalOcean Spaces, Wasabi, MinIO and Google Cloud Storage with HMAC keys."
+    ],
+    [
+     "Can I run it automatically after a scraper?",
+     "Yes. Add it as an integration on the scraper: each finished run sends its dataset, and the images are saved right away (signed Instagram or Facebook links expire after a few hours)."
+    ],
+    [
+     "Can I rename the files?",
+     "Yes, with a template using any field of the item, e.g. {item.sku}/{n}{ext}. Use / for folders in S3 and ZIP files."
+    ],
+    [
+     "What about sites that refuse downloads?",
+     "Images behind a login, a bot check or a refusal are reported and not charged. The tool does not try to get around protections."
+    ]
+   ],
+   "seo_keywords": [
+    "bulk image downloader",
+    "download images from url list",
+    "upload images to s3 from urls",
+    "download images to zip",
+    "cloudflare r2 upload images",
+    "dataset image downloader"
+   ],
+   "leads": {
+    "queries": [
+     "bulk download images",
+     "download images from list of urls",
+     "download images from csv",
+     "upload images to s3 from url",
+     "save images from urls",
+     "download all images to zip",
+     "image urls to s3",
+     "mass download images"
+    ],
+    "must": [
+     "image",
+     "images",
+     "photo",
+     "picture"
+    ],
+    "se_sites": [
+     "stackoverflow",
+     "softwarerecs",
+     "webapps",
+     "superuser"
+    ]
+   },
+   "example_input": {
+    "datasetId": "YOUR_DATASET_ID",
+    "pathToImageUrls": "images",
+    "uploadTo": "zip-file",
+    "format": "webp",
+    "maxWidth": 1600
+   }
   }
  ]
 }
